@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unblocked Games</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #0d1117;
+  color: #e6edf3;
+  font-family: Arial, sans-serif;
+}
+header {
+  background: #161b22;
+  padding: 18px 25px;
+  border-bottom: 1px solid #30363d;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+.logo { font-size: 22px; font-weight: bold; }
+input {
+  background: #0d1117;
+  color: white;
+  border: 1px solid #30363d;
+  padding: 11px;
+  border-radius: 7px;
+  width: min(300px, 90vw);
+}
+.container {
+  display: grid;
+  grid-template-columns: 210px 1fr;
+  min-height: 90vh;
+}
+aside {
+  padding: 25px 15px;
+  border-right: 1px solid #30363d;
+}
+aside button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: none;
+  color: #c9d1d9;
+  border: none;
+  padding: 12px;
+  cursor: pointer;
+  border-radius: 6px;
+}
+aside button:hover { background: #21262d; }
+main { padding: 30px; }
+.hero {
+  background: linear-gradient(120deg,#123d68,#173c59,#161b22);
+  padding: 35px;
+  border-radius: 12px;
+  margin-bottom: 30px;
+}
+.hero h1 { font-size: 34px; }
+.play {
+  background: #238636;
+  color: white;
+  padding: 12px 20px;
+  border: 0;
+  border-radius: 7px;
+  cursor: pointer;
+}
+.games {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(190px,1fr));
+  gap: 17px;
+}
+.game {
+  background: #161b22;
+  border: 1px solid #30363d;
+  border-radius: 10px;
+  padding: 18px;
+}
+.game:hover {
+  border-color: #58a6ff;
+  transform: translateY(-2px);
+}
+.game h3 { margin-bottom: 8px; }
+.game p { color: #8b949e; font-size: 13px; }
+a { color: #58a6ff; text-decoration: none; }
+@media(max-width:650px) {
+  .container { grid-template-columns: 1fr; }
+  aside { border-right: none; border-bottom: 1px solid #30363d; }
+  aside button { display: inline-block; width: auto; }
+  main { padding: 18px; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">🎮 Unblocked Games</div>
+  <input id="search" placeholder="Search games..." oninput="searchGames()">
+</header>
+
+<div class="container">
+<aside>
+  <h3>Categories</h3>
+  <button onclick="filterGames('All')">🏠 All Games</button>
+  <button onclick="filterGames('Arcade')">🕹️ Arcade</button>
+  <button onclick="filterGames('Puzzle')">🧩 Puzzle</button>
+  <button onclick="filterGames('Sports')">⚽ Sports</button>
+  <button onclick="filterGames('Adventure')">🌎 Adventure</button>
+  <button onclick="filterGames('Strategy')">♟️ Strategy</button>
+</aside>
+
+<main>
+  <section class="hero">
+    <h1>Play More. Have Fun!</h1>
+    <p>Discover games, explore categories, and find your next favorite.</p>
+    <button class="play" onclick="document.getElementById('game-list').scrollIntoView()">Explore Games</button>
+  </section>
+
+  <h2 id="heading">All Games</h2>
+  <div class="games" id="game-list"></div>
+</main>
+</div>
+
+<script>
+const games = [
+  ["Snake","Arcade","Classic snake game"],
+  ["2048","Puzzle","Combine numbers to reach 2048"],
+  ["Tic Tac Toe","Strategy","Play the classic game"],
+  ["Memory Match","Puzzle","Match the hidden pairs"],
+  ["Pong","Arcade","Classic paddle game"],
+  ["Minesweeper","Puzzle","Find the safe squares"],
+  ["Chess","Strategy","Play a game of chess"],
+  ["Checkers","Strategy","Classic board game"],
+  ["Basketball","Sports","Shoot some hoops"],
+  ["Racing","Sports","Race to the finish"],
+  ["Adventure Quest","Adventure","Explore a new world"],
+  ["Space Shooter","Arcade","Defend the galaxy"]
+];
+
+let category = "All";
+
+function render() {
+  const query = document.getElementById("search").value.toLowerCase();
+  const list = document.getElementById("game-list");
+  list.innerHTML = "";
+
+  games.filter(g =>
+    (category === "All" || g[1] === category) &&
+    g[0].toLowerCase().includes(query)
+  ).forEach(g => {
+    list.innerHTML += `
+      <div class="game">
+        <h3>🎮 ${g[0]}</h3>
+        <p>${g[1]} • ${g[2]}</p>
+        <button class="play" onclick="alert('A playable game needs to be added here!')">Play Game</button>
+      </div>`;
+  });
+}
+
+function filterGames(c) {
+  category = c;
+  document.getElementById("heading").textContent = c + " Games";
+  render();
+}
+function searchGames() { render(); }
+render();
+</script>
+</body>
+</html>
